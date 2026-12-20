@@ -1,0 +1,71 @@
+# Go2 Gazebo Harmonic simulation profile for the big_ros2 framework.
+name: go2_sim
+mode: sim
+
+runtime:
+  adapter: go2_sim
+  providers:
+    capture: camera_topic
+    measurements: synthetic
+    battery: scripted
+    charging: timed
+
+frames:
+  map: map
+  odom: odom
+  base: base_footprint
+  scan: base_scan
+  camera: front_camera
+
+topics:
+  scan: /scan
+  odom: /odom
+  joints: /joint_states
+  camera: /front_camera/image_raw
+  clock: /clock
+  cmd_vel: /cmd_vel
+  cmd_vel_type: Twist
+  battery: ''
+
+sensors:
+  require_clock: true
+  scan_min_rate_hz: 5.0
+  scan_min_valid_ratio: 0.3
+  scan_expected_points: 360
+  odom_min_rate_hz: 10.0
+  joints_min_rate_hz: 5.0
+  joints_expected_count: 12
+  camera_min_rate_hz: 1.0
+  camera_encoding: rgb8
+  map_resolution: 0.05
+
+lidar:
+  range_min: 0.15
+  range_max: 25.0
+
+motion:
+  robot_radius: 0.35
+  max_linear_speed_mps: 0.5
+  max_angular_speed_rps: 1.9
+
+nav2:
+  distro: jazzy
+  lifecycle_nodes:
+    - map_server
+    - amcl
+    - controller_server
+    - smoother_server
+    - planner_server
+    - route_server
+    - behavior_server
+    - velocity_smoother
+    - collision_monitor
+    - bt_navigator
+    - waypoint_follower
+    - docking_server
+
+capabilities:
+  mapping: true
+  navigation: true
+  patrol: true
+  safety: false

@@ -10,7 +10,7 @@ data_files = [
 ]
 for directory in ('config', 'launch', 'description'):
     for path in Path(directory).rglob('*'):
-        if path.is_file():
+        if path.is_file() and '__pycache__' not in path.parts and path.suffix != '.pyc':
             data_files.append((str(Path('share') / package_name / path.parent), [str(path)]))
 
 setup(
